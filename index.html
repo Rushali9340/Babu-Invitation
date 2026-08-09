@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Babu — Kuan Pujan &amp; Janam Utsav | 30 August</title>
+<meta name="description" content="Anmol &amp; Anikta Gupta ke ghar Babu ke aagman ka Kuan Pujan evam Janam Utsav — 30 August, Sandhya 6 baje, Lalta Chowk, Satna">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Yatra+One&family=Mukta:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ivory:#FBF3E6;
+    --ivory-deep:#F3E6D2;
+    --ink:#262A3D;
+    --ink-soft:#5B5A6E;
+    --maroon:#7A2A2E;
+    --maroon-deep:#5C1F23;
+    --marigold:#E3A93F;
+    --marigold-light:#F1C878;
+    --teal:#1F5C52;
+    --blush:#F3D9C4;
+    --card:#FFFDF8;
+    --line: rgba(122,42,46,0.16);
+    --shadow: 0 20px 50px -25px rgba(90,40,20,0.35);
+    --radius: 22px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  html.locked, html.locked body{ overflow:hidden; height:100%; }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important;}
+  }
+  body{ font-family:'Mukta', sans-serif; background:var(--ivory); color:var(--ink); overflow-x:hidden; line-height:1.6; position:relative; }
+  .display{ font-family:'Cormorant Garamond', serif; }
+  .hindi-display{ font-family:'Yatra One', cursive; font-weight:400; }
+  a{color:inherit; text-decoration:none;}
+  img{max-width:100%; display:block;}
+  section{ position:relative; padding: 88px 20px; max-width:1080px; margin:0 auto; }
+
+  /* ================= ENVELOPE (TAP TO OPEN) ================= */
+  .envelope-overlay{
+    position:fixed; inset:0; z-index:999; display:flex; align-items:center; justify-content:center;
+    background: radial-gradient(circle at 50% 20%, var(--marigold-light) 0%, var(--blush) 45%, var(--ivory) 100%);
+    perspective:1400px; cursor:pointer; overflow:hidden;
+  }
+  .env-wrap{ position:relative; width:min(90vw,380px); height:min(60vh,300px); }
+  .env-body{
+    position:absolute; inset:0; top:30%;
+    background: linear-gradient(160deg, #FFFDF8, var(--blush));
+    border:1px solid var(--line); border-radius:6px;
+    box-shadow: var(--shadow);
+  }
+  .env-flap{
+    position:absolute; top:0; left:0; width:100%; height:60%;
+    background: linear-gradient(155deg, var(--blush), var(--marigold-light));
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    transform-origin: top center;
+    transition: transform 1.5s cubic-bezier(.65,0,.35,1);
+    box-shadow: 0 10px 30px -18px rgba(122,42,46,0.5);
+    z-index:3;
+  }
+  .env-flap::before{
+    content:""; position:absolute; inset:14px 14px 30%;
+    background-image: repeating-linear-gradient(45deg, rgba(122,42,46,0.05) 0 2px, transparent 2px 14px);
+    opacity:0.6;
+  }
+  .env-seal{
+    position:absolute; top:44%; left:50%; transform:translate(-50%,-50%);
+    width:118px; height:118px; border-radius:50%; z-index:5;
+    background: radial-gradient(circle at 35% 30%, var(--marigold-light), var(--marigold) 55%, #B5791E 100%);
+    border:2px solid #B5791E;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    box-shadow: 0 12px 24px -10px rgba(122,42,46,0.55), inset 0 2px 6px rgba(255,255,255,0.4);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+    animation: sealPulse 2.6s ease-in-out infinite;
+  }
+  @keyframes sealPulse{ 0%,100%{ transform:translate(-50%,-50%) scale(1);} 50%{ transform:translate(-50%,-50%) scale(1.04);} }
+  .env-seal svg{ width:20px; height:20px; color:var(--maroon-deep); margin-bottom:2px; }
+  .env-seal span{ font-family:'Cormorant Garamond',serif; font-weight:600; font-size:14px; color:var(--maroon-deep); line-height:1.15; text-align:center; }
+  .env-hint{ position:absolute; bottom:6%; left:50%; transform:translateX(-50%); font-size:11px; letter-spacing:0.2em; text-transform:uppercase; color:var(--maroon); opacity:0.7; z-index:2; }
+
+  .envelope-overlay.opening .env-flap{ transform: rotateX(-178deg); }
+  .envelope-overlay.opening .env-seal{ opacity:0; transform:translate(-50%,-50%) scale(0.5); }
+  .envelope-overlay.hide{ opacity:0; visibility:hidden; transition: opacity 0.7s ease 0.9s, visibility 0.7s ease 0.9s; }
+
+  /* ================= ambient petals ================= */
+  .petal-field{ position:fixed; inset:0; pointer-events:none; z-index:1; overflow:hidden; }
+  .petal{ position:absolute; top:-5%; width:10px; height:10px; border-radius:60% 0 60% 0; background: var(--marigold); opacity:0.35; animation: fall linear infinite; }
+  .petal.alt{ background:var(--maroon); border-radius:0 60% 0 60%; }
+  @keyframes fall{ 0%{ transform: translateY(-10vh) translateX(0) rotate(0deg); opacity:0; } 10%{ opacity:0.4; } 100%{ transform: translateY(115vh) translateX(30px) rotate(300deg); opacity:0; } }
+
+  .garland{ width:100%; max-width:520px; margin:32px auto; opacity:0.85; display:block; }
+
+  /* ================= HERO ================= */
+  .hero{
+    min-height:100svh; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center; padding:60px 24px; position:relative; overflow:hidden; z-index:2;
+    background:
+      radial-gradient(circle at 50% -10%, var(--marigold-light) 0%, transparent 45%),
+      radial-gradient(circle at 90% 110%, var(--blush) 0%, transparent 50%),
+      var(--ivory);
+  }
+  .hero-vine{ position:absolute; top:0; bottom:0; width:70px; opacity:0.5; }
+  .hero-vine.left{ left:0; }
+  .hero-vine.right{ right:0; transform:scaleX(-1); }
+  .stork{ position:absolute; top:14%; left:-60px; width:54px; height:54px; color:var(--maroon); opacity:0.75; animation: flyacross 13s linear infinite; }
+  @keyframes flyacross{ 0%{ transform: translate(0,0) rotate(0deg); opacity:0;} 8%{opacity:0.8;} 50%{ transform: translate(60vw,-30px) rotate(-4deg);} 92%{opacity:0.8;} 100%{ transform: translate(130vw,10px) rotate(2deg); opacity:0;} }
+
+  .hero-eyebrow{ display:flex; align-items:center; gap:10px; justify-content:center; color:var(--maroon); letter-spacing:0.28em; text-transform:uppercase; font-size:12px; font-weight:600; margin-bottom:22px; opacity:0; }
+  .hero-icon{ width:38px; height:38px; color:var(--marigold); opacity:0; }
+  @keyframes flicker{ 0%,100%{ transform:scale(1) translateY(0);} 50%{ transform:scale(1.06) translateY(-2px);} }
+  .hero-title-hi{ font-size: clamp(22px, 4.6vw, 32px); color:var(--maroon-deep); margin: 6px 0 4px; opacity:0; max-width:600px; }
+  .hero-name{ font-size: clamp(56px, 15vw, 128px); line-height:0.95; color:var(--ink); margin: 6px 0 10px; font-style:italic; font-weight:600; opacity:0; }
+  .hero-sub{ max-width:480px; margin:0 auto; color:var(--ink-soft); font-size:16px; opacity:0; }
+  .hero-parents{ margin-top:26px; font-size:15px; color:var(--maroon); letter-spacing:0.03em; opacity:0; }
+  .hero-parents b{ font-weight:600; }
+  .hero-date-pill{ margin-top:34px; display:inline-flex; align-items:center; gap:12px; background:var(--card); border:1px solid var(--line); border-radius:100px; padding:12px 26px; box-shadow:var(--shadow); opacity:0; }
+  .hero-date-pill .dot{ width:6px; height:6px; border-radius:50%; background:var(--marigold); }
+  .hero-date-pill span{ font-size:14px; font-weight:600; letter-spacing:0.02em; }
+
+  .hero.animate .hero-eyebrow{ animation: rise 0.9s ease forwards 0.1s; }
+  .hero.animate .hero-icon{ animation: rise 0.9s ease forwards 0.2s, flicker 2.6s ease-in-out infinite 1.1s; }
+  .hero.animate .hero-title-hi{ animation: rise 0.9s ease forwards 0.32s; }
+  .hero.animate .hero-name{ animation: rise 1s ease forwards 0.48s; }
+  .hero.animate .hero-sub{ animation: rise 0.9s ease forwards 0.62s; }
+  .hero.animate .hero-parents{ animation: rise 0.9s ease forwards 0.74s; }
+  .hero.animate .hero-date-pill{ animation: rise 0.9s ease forwards 0.9s; }
+  @keyframes rise{ from{ opacity:0; transform:translateY(18px);} to{ opacity:1; transform:translateY(0);} }
+
+  .scroll-cue{ position:absolute; bottom:28px; left:50%; transform:translateX(-50%); display:flex; flex-direction:column; align-items:center; gap:6px; color:var(--maroon); opacity:0.65; }
+  .scroll-cue span{ font-size:11px; letter-spacing:0.22em; text-transform:uppercase; }
+  .scroll-cue svg{ width:16px; height:16px; animation: bob 1.8s ease-in-out infinite; }
+  @keyframes bob{ 0%,100%{ transform:translateY(0);} 50%{ transform:translateY(6px);} }
+
+  .reveal{ opacity:0; transform:translateY(28px); transition: opacity 0.8s ease, transform 0.8s ease; }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+
+  .kicker{ display:flex; align-items:center; justify-content:center; gap:12px; color:var(--maroon); margin-bottom:14px; }
+  .kicker-line{ height:1px; width:34px; background:var(--line); }
+  .kicker-icon{ width:20px; height:20px; color:var(--marigold); }
+  .section-title{ text-align:center; font-size: clamp(30px, 5vw, 44px); color:var(--maroon-deep); margin-bottom:8px; }
+  .section-title-hi{ text-align:center; font-family:'Yatra One',cursive; font-size:clamp(20px,3.4vw,28px); color:var(--maroon); margin-bottom: 6px; }
+  .section-sub{ text-align:center; color:var(--ink-soft); max-width:520px; margin:0 auto 46px; font-size:15.5px; }
+
+  /* ================= welcome ================= */
+  .welcome{ text-align:center; }
+  .welcome p{ font-family:'Cormorant Garamond', serif; font-style:italic; font-size:clamp(20px,3vw,28px); color:var(--maroon-deep); line-height:1.55; max-width:680px; margin:0 auto; }
+  .welcome .sign{ margin-top:26px; font-family:'Mukta',sans-serif; font-style:normal; font-size:15px; color:var(--ink-soft); }
+
+  /* ================= scratch card ================= */
+  .scratch-section{ text-align:center; }
+  .scratch-wrap{ position:relative; width:260px; height:260px; margin:20px auto 0; }
+  .scratch-base{
+    position:absolute; inset:0; border-radius:50%;
+    background: radial-gradient(circle, #FFFDF8 0%, var(--blush) 100%);
+    border:2px solid var(--marigold); box-shadow: var(--shadow);
+    display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:20px;
+  }
+  .scratch-base p.lead{ font-family:'Yatra One',cursive; color:var(--maroon); font-size:15px; margin-bottom:6px; }
+  .scratch-base p.date{ font-family:'Cormorant Garamond',serif; font-weight:600; font-size:26px; color:var(--maroon-deep); }
+  .scratch-base p.day{ color:var(--ink-soft); font-size:13px; margin-top:2px; }
+  .scratch-base p.time{ font-size:12px; color:var(--marigold); font-weight:700; letter-spacing:0.08em; margin-top:8px; text-transform:uppercase; }
+  .scratch-canvas{ position:absolute; inset:0; border-radius:50%; cursor:grab; touch-action:none; }
+  .scratch-hint{ margin-top:18px; color:var(--ink-soft); font-size:13px; letter-spacing:0.04em; }
+  .scratch-hint svg{ width:14px; height:14px; vertical-align:-2px; margin-right:4px; color:var(--marigold); }
+
+  /* ================= slideshow ================= */
+  .slideshow{ position:relative; width:100%; max-width:640px; margin:0 auto; height:320px; border-radius:24px; overflow:hidden; box-shadow:var(--shadow); }
+  .slide{ position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; opacity:0; transition: opacity 1.2s ease; }
+  .slide.active{ opacity:1; }
+  .slide .icon-wrap{ width:84px; height:84px; border-radius:50%; background:rgba(255,255,255,0.55); display:flex; align-items:center; justify-content:center; }
+  .slide .icon-wrap svg{ width:40px; height:40px; color:var(--maroon-deep); }
+  .slide p{ font-family:'Cormorant Garamond',serif; font-style:italic; font-size:22px; color:var(--maroon-deep); }
+  .slide-1{ background: linear-gradient(150deg, var(--blush), var(--marigold-light)); }
+  .slide-2{ background: linear-gradient(150deg, var(--marigold-light), var(--ivory-deep)); }
+  .slide-3{ background: linear-gradient(150deg, var(--ivory-deep), var(--blush)); }
+  .slide-4{ background: linear-gradient(150deg, var(--blush), #E9D3C6); }
+  .slide-note{ position:absolute; bottom:14px; left:50%; transform:translateX(-50%); font-size:11px; color:var(--maroon); background:rgba(255,253,248,0.7); padding:5px 12px; border-radius:100px; letter-spacing:0.03em; }
+  .dots{ display:flex; gap:8px; justify-content:center; margin-top:18px; }
+  .dots span{ width:7px; height:7px; border-radius:50%; background:var(--line); transition: all 0.3s ease; }
+  .dots span.active{ width:20px; border-radius:4px; background:var(--marigold); }
+
+  /* ================= countdown ================= */
+  .countdown-wrap{ background: linear-gradient(160deg, var(--maroon) 0%, var(--maroon-deep) 100%); border-radius:28px; padding:52px 24px; text-align:center; box-shadow:var(--shadow); position:relative; overflow:hidden; }
+  .countdown-wrap::before{ content:""; position:absolute; inset:0; background: radial-gradient(circle at 20% 20%, rgba(227,169,63,0.18), transparent 45%); }
+  .countdown-wrap h3{ color:var(--marigold-light); font-family:'Yatra One',cursive; font-weight:400; font-size:clamp(20px,3vw,26px); margin-bottom:26px; position:relative; }
+  .countdown-grid{ display:flex; justify-content:center; gap:14px; flex-wrap:wrap; position:relative; }
+  .cd-box{ background:rgba(255,255,255,0.08); border:1px solid rgba(227,169,63,0.35); border-radius:16px; padding:18px 20px; min-width:84px; backdrop-filter:blur(2px); }
+  .cd-num{ font-family:'Cormorant Garamond', serif; font-size:clamp(34px,5vw,48px); color:#FBF3E6; font-weight:600; line-height:1; }
+  .cd-label{ font-size:11px; letter-spacing:0.16em; text-transform:uppercase; color:var(--marigold-light); margin-top:6px; }
+
+  /* ================= timeline ================= */
+  .timeline{ max-width:560px; margin:0 auto; }
+  .tl-item{ display:flex; gap:20px; position:relative; padding-bottom:40px; }
+  .tl-item:last-child{ padding-bottom:0; }
+  .tl-rail{ display:flex; flex-direction:column; align-items:center; }
+  .tl-dot{ width:46px; height:46px; border-radius:50%; background:var(--card); border:1.5px solid var(--marigold); display:flex; align-items:center; justify-content:center; flex-shrink:0; box-shadow:0 6px 16px -8px rgba(122,42,46,0.4); }
+  .tl-dot svg{ width:22px; height:22px; color:var(--maroon); }
+  .tl-line{ width:1.5px; flex:1; background: linear-gradient(var(--marigold), var(--line)); margin-top:6px; }
+  .tl-content{ padding-top:6px; }
+  .tl-time{ font-size:12px; letter-spacing:0.14em; text-transform:uppercase; color:var(--marigold); font-weight:700; margin-bottom:4px; }
+  .tl-title{ font-family:'Cormorant Garamond',serif; font-size:24px; font-weight:600; color:var(--maroon-deep); }
+  .tl-desc{ color:var(--ink-soft); font-size:14.5px; margin-top:6px; max-width:400px; }
+
+  /* ================= venue ================= */
+  .venue-card{ background:var(--card); border:1px solid var(--line); border-radius:28px; padding:44px 32px; text-align:center; box-shadow:var(--shadow); position:relative; overflow:hidden; }
+  .venue-card::after{ content:""; position:absolute; top:-40%; right:-15%; width:220px; height:220px; background: radial-gradient(circle, var(--marigold-light), transparent 70%); opacity:0.5; }
+  .venue-icon{ width:44px; height:44px; color:var(--maroon); margin:0 auto 16px; }
+  .venue-name{ font-family:'Cormorant Garamond',serif; font-size:30px; font-weight:600; color:var(--maroon-deep); }
+  .venue-addr{ color:var(--ink-soft); margin-top:8px; font-size:15px; }
+  .venue-btn{ display:inline-flex; align-items:center; gap:10px; margin-top:26px; background:var(--maroon); color:#FBF3E6; padding:14px 30px; border-radius:100px; font-weight:600; font-size:14.5px; letter-spacing:0.02em; box-shadow:0 14px 26px -14px rgba(122,42,46,0.6); transition: transform 0.25s ease; }
+  .venue-btn:hover{ transform:translateY(-3px); }
+  .venue-btn svg{ width:16px; height:16px; }
+
+  /* ================= family ================= */
+  .family-grid{ display:grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); gap:18px; }
+  .fam-card{ background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:28px 22px; text-align:center; box-shadow: 0 14px 30px -22px rgba(90,40,20,0.35); transition: transform 0.35s ease, box-shadow 0.35s ease; }
+  .fam-card:hover{ transform:translateY(-6px); box-shadow: 0 22px 40px -20px rgba(90,40,20,0.45); }
+  .fam-icon-wrap{ width:56px; height:56px; margin:0 auto 16px; border-radius:50%; background:var(--blush); display:flex; align-items:center; justify-content:center; }
+  .fam-icon-wrap svg{ width:26px; height:26px; color:var(--maroon); }
+  .fam-role{ font-size:11.5px; letter-spacing:0.16em; text-transform:uppercase; color:var(--marigold); font-weight:700; margin-bottom:8px; }
+  .fam-names{ font-family:'Cormorant Garamond', serif; font-size:21px; font-weight:600; color:var(--ink); line-height:1.35; }
+  .fam-card.wide{ grid-column: span 2; }
+  @media (max-width:520px){ .fam-card.wide{ grid-column: span 1; } }
+
+  /* ================= rsvp ================= */
+  .rsvp-grid{ display:grid; grid-template-columns: repeat(auto-fit,minmax(240px,1fr)); gap:18px; max-width:640px; margin:0 auto; }
+  .rsvp-card{ background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:30px 24px; text-align:center; }
+  .rsvp-icon{ width:46px; height:46px; margin:0 auto 14px; border-radius:50%; background:var(--teal); display:flex; align-items:center; justify-content:center; }
+  .rsvp-icon svg{ width:22px; height:22px; color:#FBF3E6; }
+  .rsvp-name{ font-weight:600; font-size:15px; margin-bottom:2px; }
+  .rsvp-num{ color:var(--ink-soft); font-size:14px; margin-bottom:16px; }
+  .rsvp-actions{ display:flex; gap:10px; justify-content:center; }
+  .rsvp-actions a{ display:flex; align-items:center; justify-content:center; width:42px; height:42px; border-radius:50%; border:1px solid var(--line); transition: all 0.25s ease; }
+  .rsvp-actions a svg{ width:18px; height:18px; color:var(--maroon); }
+  .rsvp-actions a:hover{ background:var(--maroon); border-color:var(--maroon); }
+  .rsvp-actions a:hover svg{ color:#FBF3E6; }
+
+  /* ================= closing ================= */
+  .closing{ text-align:center; padding: 90px 20px 60px; }
+  .closing p.big{ font-family:'Cormorant Garamond',serif; font-style:italic; font-size:clamp(24px,4vw,34px); color:var(--maroon-deep); max-width:600px; margin:0 auto 10px; }
+  .closing .names{ font-family:'Yatra One', cursive; font-size:22px; color:var(--maroon); margin-top:10px; }
+  footer{ text-align:center; padding:34px 20px; color:var(--ink-soft); font-size:12.5px; border-top:1px solid var(--line); }
+
+  @media (max-width: 640px){
+    section{ padding:64px 18px; }
+    .countdown-grid{ gap:10px; }
+    .cd-box{ min-width:70px; padding:14px 14px; }
+    .scratch-wrap{ width:220px; height:220px; }
+    .slideshow{ height:260px; }
+  }
+  @media (min-width: 1024px){ section{ padding:120px 20px; } }
+</style>
+</head>
+<body>
+
+<!-- ============ TAP TO OPEN ENVELOPE ============ -->
+<div class="envelope-overlay" id="envelope">
+  <div class="env-wrap">
+    <div class="env-body"></div>
+    <div class="env-flap"></div>
+    <div class="env-seal" id="sealBtn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3c0 3-3 4-3 7a3 3 0 0 0 6 0c0-3-3-4-3-7z"/></svg>
+      <span>Tap to<br>open</span>
+    </div>
+  </div>
+  <span class="env-hint">Babu ka Nimantran</span>
+</div>
+
+<div class="petal-field" id="petalField"></div>
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="hero">
+  <svg class="hero-vine left" viewBox="0 0 70 600" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <path d="M10 0 C 40 80 5 160 30 240 C 50 310 10 380 25 450 C 35 500 15 560 20 600" stroke="#E3A93F" stroke-width="1.4" opacity="0.4"/>
+    <circle cx="18" cy="90" r="5" fill="#E3A93F" opacity="0.5"/><circle cx="28" cy="220" r="5" fill="#7A2A2E" opacity="0.4"/>
+    <circle cx="20" cy="360" r="5" fill="#E3A93F" opacity="0.5"/><circle cx="24" cy="500" r="5" fill="#7A2A2E" opacity="0.4"/>
+  </svg>
+  <svg class="hero-vine right" viewBox="0 0 70 600" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <path d="M10 0 C 40 80 5 160 30 240 C 50 310 10 380 25 450 C 35 500 15 560 20 600" stroke="#E3A93F" stroke-width="1.4" opacity="0.4"/>
+    <circle cx="18" cy="90" r="5" fill="#E3A93F" opacity="0.5"/><circle cx="28" cy="220" r="5" fill="#7A2A2E" opacity="0.4"/>
+    <circle cx="20" cy="360" r="5" fill="#E3A93F" opacity="0.5"/><circle cx="24" cy="500" r="5" fill="#7A2A2E" opacity="0.4"/>
+  </svg>
+
+  <svg class="stork" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <path d="M8 30c8-14 22-16 30-8l6-4-2 8 6 2-8 4c2 8-2 16-12 18l-4 8-4-6c-10 0-16-8-12-18z" stroke="currentColor" stroke-width="1.6" fill="none"/>
+    <circle cx="14" cy="34" r="6" fill="currentColor" opacity="0.85"/>
+    <path d="M20 40c2 4 0 9-4 10" stroke="currentColor" stroke-width="1.4" fill="none"/>
+  </svg>
+
+  <div class="hero-eyebrow"><span>Kuan Pujan &amp; Janam Utsav</span></div>
+
+  <svg class="hero-icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <path d="M24 4C24 4 21 10 21 14C21 16.5 22.5 18 24 18C25.5 18 27 16.5 27 14C27 10 24 4 24 4Z" fill="currentColor"/>
+    <path d="M10 26C10 20 16 18 24 18C32 18 38 20 38 26C38 33 32 38 24 38C16 38 10 33 10 26Z" stroke="currentColor" stroke-width="2" fill="none"/>
+    <ellipse cx="24" cy="27" rx="8" ry="3" fill="currentColor" opacity="0.5"/>
+  </svg>
+
+  <p class="hero-title-hi hindi-display">हमारे आँगन में आई है ख़ुशियों की बहार, आइए मिलकर मनाएँ</p>
+  <h1 class="hero-name display">Babu</h1>
+  <p class="hero-sub">आप सभी अपनों के आशीर्वाद और साथ के बिना ये उत्सव अधूरा है — कृपया पधार कर हमें कृतार्थ करें।</p>
+  <p class="hero-parents">माता &amp; पिता — <b>Anikta Gupta</b> &amp; <b>Anmol Gupta</b></p>
+
+  <div class="hero-date-pill">
+    <span class="dot"></span>
+    <span>30 August · Sandhya 6:00 PM · Lalta Chowk, Satna</span>
+  </div>
+
+  <div class="scroll-cue">
+    <span>Scroll</span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+  </div>
+</section>
+
+<!-- ================= WELCOME ================= -->
+<section class="welcome reveal">
+  <div class="kicker"><div class="kicker-line"></div>
+    <svg class="kicker-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3c0 3-3 4-3 7a3 3 0 0 0 6 0c0-3-3-4-3-7z"/></svg>
+    <div class="kicker-line"></div>
+  </div>
+  <p>"घर में जब पहला दीपक जलता है, तो पूरा आँगन रोशन हो जाता है।"<br>ईश्वर की कृपा से हमारे परिवार में पहले पुत्र — <b>Babu</b> — का आगमन हुआ है, और इसी उपलक्ष्य में हम कुआं पूजन एवं सांयकालीन स्नेह-भोज का आयोजन कर रहे हैं। आप सभी का साथ इस पल को और भी खास बना देगा।</p>
+  <p class="sign">— Gupta Parivar, Satna</p>
+</section>
+
+<svg class="garland reveal" viewBox="0 0 400 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <path d="M0 8 Q50 32 100 8 Q150 -16 200 8 Q250 32 300 8 Q350 -16 400 8" stroke="#7A2A2E" stroke-width="1" opacity="0.35"/>
+  <g fill="#E3A93F">
+    <circle cx="30" cy="16" r="5"/><circle cx="80" cy="22" r="5"/><circle cx="130" cy="10" r="5"/>
+    <circle cx="180" cy="20" r="5"/><circle cx="230" cy="14" r="5"/><circle cx="280" cy="22" r="5"/>
+    <circle cx="330" cy="10" r="5"/><circle cx="370" cy="18" r="5"/>
+  </g>
+</svg>
+
+<!-- ================= SCRATCH TO REVEAL ================= -->
+<section class="scratch-section reveal">
+  <p class="section-title-hi hindi-display">Scratch to Reveal</p>
+  <h2 class="section-title display">Khurach kar Dekhein</h2>
+  <div class="scratch-wrap">
+    <div class="scratch-base">
+      <p class="lead hindi-display">आप सभी आमंत्रित हैं</p>
+      <p class="date">30 August 2026</p>
+      <p class="day">Ravivaar</p>
+      <p class="time">Sandhya 6:00 PM</p>
+    </div>
+    <canvas class="scratch-canvas" id="scratchCanvas"></canvas>
+  </div>
+  <p class="scratch-hint">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3l6 6M9 21H3v-6L17 1l6 6z"/></svg>
+    Ungli ya cursor se ऊपर खुरचें
+  </p>
+</section>
+
+<!-- ================= SLIDESHOW ================= -->
+<section class="reveal">
+  <p class="section-title-hi hindi-display">झलकियाँ</p>
+  <h2 class="section-title display">Chhoti si Yaadein</h2>
+  <p class="section-sub">यहाँ आप बाद में Babu की असली तस्वीरें लगा सकते हैं — अभी के लिए यह प्यारी झलक</p>
+  <div class="slideshow" id="slideshow">
+    <div class="slide slide-1 active">
+      <div class="icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8"/><path d="M12 21v-5"/><path d="M6 8a6 6 0 0 1 12 0c0 3.5-2 5-2 5H8s-2-1.5-2-5z"/></svg></div>
+      <p>Chhoti si Muskaan</p>
+    </div>
+    <div class="slide slide-2">
+      <div class="icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="5"/><path d="M9 13v6a3 3 0 0 0 6 0v-6"/></svg></div>
+      <p>Nayi Shuruaat</p>
+    </div>
+    <div class="slide slide-3">
+      <div class="icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 12a8.5 8.5 0 1 1-8.5-8.5c-1 1.5-1.5 3-1.5 5a5 5 0 0 0 5 5c2 0 3.5-.5 5-1.5z"/></svg></div>
+      <p>Ashirwad ki Chaon</p>
+    </div>
+    <div class="slide slide-4">
+      <div class="icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.5-9.5-9C.5 8 2 4 6 4c2.2 0 3.6 1.2 4.5 2.6C11.4 5.2 12.8 4 15 4c4 0 5.5 4 3.5 8-2.5 4.5-9.5 9-9.5 9z"/></svg></div>
+      <p>Ghar ki Khushiyan</p>
+    </div>
+    <span class="slide-note">Yahan apni photos lagayein</span>
+  </div>
+  <div class="dots" id="dots">
+    <span class="active"></span><span></span><span></span><span></span>
+  </div>
+</section>
+
+<!-- ================= COUNTDOWN ================= -->
+<section class="reveal">
+  <div class="countdown-wrap">
+    <h3>उत्सव में शेष है</h3>
+    <div class="countdown-grid" id="countdown">
+      <div class="cd-box"><div class="cd-num" id="cd-days">--</div><div class="cd-label">Din</div></div>
+      <div class="cd-box"><div class="cd-num" id="cd-hours">--</div><div class="cd-label">Ghante</div></div>
+      <div class="cd-box"><div class="cd-num" id="cd-mins">--</div><div class="cd-label">Minute</div></div>
+      <div class="cd-box"><div class="cd-num" id="cd-secs">--</div><div class="cd-label">Second</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TIMELINE ================= -->
+<section class="reveal">
+  <p class="section-title-hi hindi-display">कार्यक्रम</p>
+  <h2 class="section-title display">30 August, Ravivaar</h2>
+  <p class="section-sub">दिनभर की रस्मों से लेकर संध्या के स्नेह-भोज तक — हर पल में आपकी उपस्थिति की कामना है।</p>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-rail">
+        <div class="tl-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v6"/><path d="M5 10c0 5 3 9 7 11 4-2 7-6 7-11-2 1-4-1-7-1s-5 2-7 1z"/></svg></div>
+        <div class="tl-line"></div>
+      </div>
+      <div class="tl-content">
+        <div class="tl-time">Din Me</div>
+        <div class="tl-title display">Kuan Pujan</div>
+        <p class="tl-desc">पारंपरिक रीति-रिवाज़ के साथ कुआं पूजन की रस्म — घर के आंगन में, परिवार व आत्मीय जनों की उपस्थिति में।</p>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-rail"><div class="tl-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div></div>
+      <div class="tl-content">
+        <div class="tl-time">Sandhya 6:00 PM se</div>
+        <div class="tl-title display">Janam Utsav &amp; Bhoj</div>
+        <p class="tl-desc">Lalta Chowk, Satna में सांयकालीन उत्सव — साथ में स्वादिष्ट भोज और ढेर सारी खुशियां।</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= VENUE ================= -->
+<section class="reveal">
+  <div class="venue-card">
+    <svg class="venue-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
+    <div class="venue-name display">Lalta Chowk</div>
+    <p class="venue-addr">Satna, Madhya Pradesh</p>
+    <a class="venue-btn" href="https://www.google.com/maps/search/?api=1&query=Lalta+Chowk%2C+Satna" target="_blank" rel="noopener noreferrer">
+      Google Maps par dekhein
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+    </a>
+  </div>
+</section>
+
+<!-- ================= FAMILY ================= -->
+<section class="reveal">
+  <p class="section-title-hi hindi-display">परिवार</p>
+  <h2 class="section-title display">With Love, From Our Family</h2>
+  <p class="section-sub">इस खुशी के पल में आशीर्वाद देने वाले हमारे परिवार के सदस्य</p>
+  <div class="family-grid">
+    <div class="fam-card wide">
+      <div class="fam-icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+      <div class="fam-role">Mata — Pita</div>
+      <div class="fam-names display">Anikta Gupta &amp; Anmol Gupta</div>
+    </div>
+    <div class="fam-card">
+      <div class="fam-icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.5-9.5-9C.5 8 2 4 6 4c2.2 0 3.6 1.2 4.5 2.6C11.4 5.2 12.8 4 15 4c4 0 5.5 4 3.5 8-2.5 4.5-9.5 9-9.5 9z"/></svg></div>
+      <div class="fam-role">Dada — Dadi</div>
+      <div class="fam-names display">Shri Tulsi Das Gupta &amp; Kiran Gupta</div>
+    </div>
+    <div class="fam-card">
+      <div class="fam-icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.5-9.5-9C.5 8 2 4 6 4c2.2 0 3.6 1.2 4.5 2.6C11.4 5.2 12.8 4 15 4c4 0 5.5 4 3.5 8-2.5 4.5-9.5 9-9.5 9z"/></svg></div>
+      <div class="fam-role">Fufa — Bua</div>
+      <div class="fam-names display">Shri Dilip Gupta &amp; Anamika Gupta</div>
+    </div>
+    <div class="fam-card">
+      <div class="fam-icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></div>
+      <div class="fam-role">Chacha</div>
+      <div class="fam-names display">Anurag Gupta</div>
+    </div>
+    <div class="fam-card">
+      <div class="fam-icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M3 20c0-3 2.5-5 5-5s5 2 5 5"/><path d="M11 20c0-3 2.5-5 5-5s5 2 5 5"/></svg></div>
+      <div class="fam-role">Bachha Party</div>
+      <div class="fam-names display">Ved &amp; Krishna</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= RSVP / CONTACT ================= -->
+<section class="reveal">
+  <p class="section-title-hi hindi-display">संपर्क</p>
+  <h2 class="section-title display">RSVP &amp; Sampark</h2>
+  <p class="section-sub">किसी भी जानकारी अथवा उपस्थिति की पुष्टि हेतु संपर्क करें</p>
+  <div class="rsvp-grid">
+    <div class="rsvp-card">
+      <div class="rsvp-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+      <div class="rsvp-name">Sampark 1</div>
+      <div class="rsvp-num">+91 83492 27410</div>
+      <div class="rsvp-actions">
+        <a href="tel:+918349227410" aria-label="Call"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a>
+        <a href="https://wa.me/918349227410?text=Namaste!%20Babu%20ke%20Kuan%20Pujan%20evam%20Janam%20Utsav%20me%20hum%20zaroor%20aayenge!" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></a>
+      </div>
+    </div>
+    <div class="rsvp-card">
+      <div class="rsvp-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+      <div class="rsvp-name">Sampark 2</div>
+      <div class="rsvp-num">+91 94246 47986</div>
+      <div class="rsvp-actions">
+        <a href="tel:+919424647986" aria-label="Call"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a>
+        <a href="https://wa.me/919424647986?text=Namaste!%20Babu%20ke%20Kuan%20Pujan%20evam%20Janam%20Utsav%20me%20hum%20zaroor%20aayenge!" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CLOSING ================= -->
+<section class="closing reveal">
+  <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#E3A93F" stroke-width="1.5" style="margin:0 auto 18px;"><path d="M12 2v6"/><path d="M5 10c0 5 3 9 7 11 4-2 7-6 7-11-2 1-4-1-7-1s-5 2-7 1z"/></svg>
+  <p class="big">आपके आशीर्वाद और साथ के बिना यह उत्सव अधूरा है। हम राह देख रहे हैं!</p>
+  <p class="names">— Anmol &amp; Anikta Gupta, evam Sampoorna Gupta Parivar</p>
+</section>
+
+<footer>Babu · Kuan Pujan &amp; Janam Utsav · 30 August · Satna</footer>
+
+<script>
+  document.documentElement.classList.add('locked');
+
+  const envelope = document.getElementById('envelope');
+  const sealBtn = document.getElementById('sealBtn');
+  const hero = document.getElementById('hero');
+  let opened = false;
+
+  function openEnvelope(){
+    if(opened) return;
+    opened = true;
+    envelope.classList.add('opening');
+    setTimeout(()=>{
+      envelope.classList.add('hide');
+      document.documentElement.classList.remove('locked');
+      hero.classList.add('animate');
+    }, 700);
+    setTimeout(()=>{ envelope.style.display='none'; }, 1700);
+  }
+  envelope.addEventListener('click', openEnvelope);
+  sealBtn.addEventListener('click', (e)=>{ e.stopPropagation(); openEnvelope(); });
+
+  const target = new Date("2026-08-30T18:00:00+05:30").getTime();
+  function tick(){
+    const now = Date.now();
+    const diff = Math.max(0, target - now);
+    const d = Math.floor(diff / 86400000);
+    const h = Math.floor((diff % 86400000) / 3600000);
+    const m = Math.floor((diff % 3600000) / 60000);
+    const s = Math.floor((diff % 60000) / 1000);
+    const pad = n => String(n).padStart(2,'0');
+    document.getElementById('cd-days').textContent = d;
+    document.getElementById('cd-hours').textContent = pad(h);
+    document.getElementById('cd-mins').textContent = pad(m);
+    document.getElementById('cd-secs').textContent = pad(s);
+  }
+  tick(); setInterval(tick, 1000);
+
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => io.observe(el));
+
+  const field = document.getElementById('petalField');
+  const petalCount = window.innerWidth < 600 ? 10 : 18;
+  for(let i=0;i<petalCount;i++){
+    const p = document.createElement('div');
+    p.className = 'petal' + (i % 3 === 0 ? ' alt' : '');
+    p.style.left = Math.random()*100 + '%';
+    p.style.animationDuration = (14 + Math.random()*10) + 's';
+    p.style.animationDelay = (Math.random()*14) + 's';
+    p.style.width = p.style.height = (6 + Math.random()*6) + 'px';
+    field.appendChild(p);
+  }
+
+  const canvas = document.getElementById('scratchCanvas');
+  const ctx = canvas.getContext('2d');
+  function sizeCanvas(){
+    const rect = canvas.parentElement.getBoundingClientRect();
+    canvas.width = rect.width;
+    canvas.height = rect.height;
+    drawScratchLayer();
+  }
+  function drawScratchLayer(){
+    const w = canvas.width, h = canvas.height;
+    const grad = ctx.createRadialGradient(w*0.35,h*0.3,10, w/2,h/2, w*0.7);
+    grad.addColorStop(0, '#F1C878');
+    grad.addColorStop(1, '#B5791E');
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.fillStyle = grad;
+    ctx.beginPath();
+    ctx.arc(w/2, h/2, Math.min(w,h)/2, 0, Math.PI*2);
+    ctx.fill();
+    ctx.fillStyle = 'rgba(122,42,46,0.12)';
+    for(let i=0;i<160;i++){
+      ctx.beginPath();
+      ctx.arc(Math.random()*w, Math.random()*h, Math.random()*1.4, 0, Math.PI*2);
+      ctx.fill();
+    }
+    ctx.fillStyle = '#7A2A2E';
+    ctx.font = '600 15px Mukta, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('Khurachein', w/2, h/2 - 6);
+    ctx.font = 'italic 12px Georgia, serif';
+    ctx.fillText('yahan', w/2, h/2 + 14);
+  }
+  let scratching = false;
+  function getPos(e){
+    const rect = canvas.getBoundingClientRect();
+    const cx = (e.touches ? e.touches[0].clientX : e.clientX) - rect.left;
+    const cy = (e.touches ? e.touches[0].clientY : e.clientY) - rect.top;
+    return {x:cx, y:cy};
+  }
+  function scratchAt(x,y){
+    ctx.globalCompositeOperation = 'destination-out';
+    ctx.beginPath();
+    ctx.arc(x, y, 24, 0, Math.PI*2);
+    ctx.fill();
+  }
+  function checkCleared(){
+    try{
+      const data = ctx.getImageData(0,0,canvas.width,canvas.height).data;
+      let cleared = 0, total = 0;
+      for(let i=3;i<data.length;i+=4*40){ total++; if(data[i] < 40) cleared++; }
+      if(total>0 && cleared/total > 0.45){
+        canvas.style.transition = 'opacity 0.6s ease';
+        canvas.style.opacity = '0';
+        setTimeout(()=>{ canvas.style.pointerEvents='none'; }, 600);
+      }
+    }catch(err){}
+  }
+  canvas.addEventListener('pointerdown', (e)=>{ scratching = true; const p=getPos(e); scratchAt(p.x,p.y); });
+  canvas.addEventListener('pointermove', (e)=>{ if(!scratching) return; const p=getPos(e); scratchAt(p.x,p.y); checkCleared(); });
+  window.addEventListener('pointerup', ()=>{ scratching = false; });
+  canvas.addEventListener('touchstart', (e)=>{ scratching = true; const p=getPos(e); scratchAt(p.x,p.y); }, {passive:true});
+  canvas.addEventListener('touchmove', (e)=>{ const p=getPos(e); scratchAt(p.x,p.y); checkCleared(); }, {passive:true});
+  window.addEventListener('resize', sizeCanvas);
+  sizeCanvas();
+
+  const slides = document.querySelectorAll('.slide');
+  const dots = document.querySelectorAll('.dots span');
+  let current = 0;
+  setInterval(()=>{
+    slides[current].classList.remove('active');
+    dots[current].classList.remove('active');
+    current = (current + 1) % slides.length;
+    slides[current].classList.add('active');
+    dots[current].classList.add('active');
+  }, 3200);
+</script>
+
+</body>
+</html>
